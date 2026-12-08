@@ -34,6 +34,14 @@ function sendJson(res, status, body) {
 }
 
 async function readBody(req) {
+  // Some hosts (Vercel) read the body first and hand it over as req.body.
+  if (req.body !== undefined) {
+    const raw = Buffer.isBuffer(req.body) ? req.body.toString('utf8') : req.body
+    const text = typeof raw === 'string' ? raw : JSON.stringify(raw)
+    if (Buffer.byteLength(text) > MAX_BODY_BYTES) throw new Error('Request is too large.')
+    return JSON.parse(text)
+  }
+
   const chunks = []
   let size = 0
   for await (const chunk of req) {

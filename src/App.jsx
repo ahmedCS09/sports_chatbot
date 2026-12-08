@@ -175,7 +175,11 @@ function App() {
       if (!finished) throw new Error('The connection dropped before the answer finished.')
     } catch (error) {
       if (error.name !== 'AbortError') {
-        update((m) => ({ ...m, error: error.message }))
+        const message =
+          error instanceof TypeError && /failed to fetch|networkerror|load failed/i.test(error.message)
+            ? 'Could not reach the chat server. Make sure the app server is running ("npm run dev" or "npm start") and try again.'
+            : error.message
+        update((m) => ({ ...m, error: message }))
       }
     } finally {
       if (abortRef.current === controller) {

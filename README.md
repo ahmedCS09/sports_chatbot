@@ -32,6 +32,18 @@ The models and instructions are at the top of `server/chat.js`. If the first mod
 
 ## Deploying
 
+### Vercel
+
+Vercel uses the functions in `api/` instead of `server.js`.
+
+1. In the Vercel project, open Settings, then Environment Variables, and add `GEMINI_API_KEY`.
+2. Push to GitHub, or redeploy, so the change takes effect.
+3. Check that `/api/status` on your site returns `{"mode":"ai"}`.
+
+On Vercel the rate limits below are best effort, because each running copy counts separately. For a firm limit, add a rate limit rule for `/api/chat` in Vercel's Firewall settings.
+
+### Other hosts
+
 Deploy this one folder as a Node web service (for example on Railway or Render). A static-only host would show the page but chat would not work.
 
 | Setting | Value |
